@@ -17,14 +17,14 @@ app.set("views", "views");
 app.set("view engine", "ejs");
 
 // 4: Routing code
-app.get("/hello", function (req, res) {
-    // res.end("HELLO WORLD!");
-    res.end("<h1>HELLO WORLD!</h1> <h2>Bu bizning birinchi loyihamiz</h2>");
-});
-app.get("/gift", function (req, res) {
-    res.end("<h1>Siz sovg'alar bo'limidasiz</h1>");
+app.post("/create-item", (req, res) => {
+    console.log(req.body);
+    res.json({test: "Success"});
 });
 
+app.get("/", (req, res) => {
+    res.render("harid");
+});
 
 const server = http.createServer(app);
 let PORT = 3000;
