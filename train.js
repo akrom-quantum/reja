@@ -1,12 +1,41 @@
-console.log("Jack Ma ning maslahatlari");
-const list = [
-    "Yaxshi talaba böling", // 0-20
-    "Töğri boshliq tanlang va köproq tajriba qiling", // 20-30
-    "Özingizga ishlashni boshlang", // 30-40
-    "Siz kuchli bölgan narsalarni qiling", // 40-50
-    "Yoshlarga investitsiya qiling", // 50-60
-    "Endi dam oling, foydasi yöq endi", // 60+
-];
+// A TASK
+
+/** 
+TASK A
+
+Harf sifatida kiritilgan birinchi parametr, kiritilgan ikkinchi parametr tarkibida nechta ekanligini qaytaruvchi
+Funktsiya tuzing
+
+Masalan: countLetter("e", "engineer")
+'engineer' so'zi tarkibida 'e' harfi 3 marotaba takrorlanganligi uchun
+3 sonini qaytaradi
+*/
+
+function countLetter(letter, word) {
+    let count = 0;
+    for (let i = 0; i < word.length; i++) {
+        if (word[i] === letter) {
+            count++;
+        }
+    }
+    return count;
+}
+
+console.log(countLetter("e", "engineer")); // 3
+console.log(countLetter("a", "banana")); // 3
+console.log(countLetter("z", "pizza")); // 1
+console.log(countLetter("x", "example")); // 1
+console.log(countLetter("o", "hello")); // 1
+
+// console.log("Jack Ma ning maslahatlari");
+// const list = [
+//     "Yaxshi talaba böling", // 0-20
+//     "Töğri boshliq tanlang va köproq tajriba qiling", // 20-30
+//     "Özingizga ishlashni boshlang", // 30-40
+//     "Siz kuchli bölgan narsalarni qiling", // 40-50
+//     "Yoshlarga investitsiya qiling", // 50-60
+//     "Endi dam oling, foydasi yöq endi", // 60+
+// ];
 
 // Callback function
 // function giveAdvice(age, callback){
@@ -31,21 +60,21 @@ const list = [
 
 // console.log("Passed here: 1");
 
-async function giveAdvice(age){
-    if (typeof age !== "number") throw new Error("Insert a number");
-    else if (age <= 20) return list[0];
-    else if (age > 20 && age <= 30) return list[1];
-    else if (age > 30 && age <= 40) return list[2];
-    else if (age > 40 && age <= 50) return list[3];
-    else if (age > 50 && age <= 60) return list[4];
-    else {
-        return new Promise((resolve, reject) => {
-            setTimeout(() => {
-                resolve(list[5]);
-            }, 5000);
-        });
-    }
-}
+// async function giveAdvice(age){
+//     if (typeof age !== "number") throw new Error("Insert a number");
+//     else if (age <= 20) return list[0];
+//     else if (age > 20 && age <= 30) return list[1];
+//     else if (age > 30 && age <= 40) return list[2];
+//     else if (age > 40 && age <= 50) return list[3];
+//     else if (age > 50 && age <= 60) return list[4];
+//     else {
+//         return new Promise((resolve, reject) => {
+//             setTimeout(() => {
+//                 resolve(list[5]);
+//             }, 5000);
+//         });
+//     }
+// }
 
 
 // then/catch
@@ -63,16 +92,16 @@ async function giveAdvice(age){
 
 // async/await
 
-console.log("Passed here: 0");
-async function run(){
-    let javob = await giveAdvice(65);
-    console.log("JAVOB:", javob);
-    javob = await giveAdvice(25);
-    console.log("JAVOB:", javob);
-    javob = await giveAdvice(41);
-    console.log("JAVOB:", javob);
-    javob = await giveAdvice(31);
-    console.log("JAVOB:", javob);
-}
-run();
-console.log("Passed here: 1");
+// console.log("Passed here: 0");
+// async function run(){
+//     let javob = await giveAdvice(65);
+//     console.log("JAVOB:", javob);
+//     javob = await giveAdvice(25);
+//     console.log("JAVOB:", javob);
+//     javob = await giveAdvice(41);
+//     console.log("JAVOB:", javob);
+//     javob = await giveAdvice(31);
+//     console.log("JAVOB:", javob);
+// }
+// run();
+// console.log("Passed here: 1");
