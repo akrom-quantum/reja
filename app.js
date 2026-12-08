@@ -21,14 +21,35 @@ app.set("view engine", "ejs");
 // 4: Routing code
 app.post("/create-item", (req, res) => {
     // TODO: code with DB here
+    console.log(req.body);
+    const new_reja = req.body.reja;
+    db.collection("plans").insertOne({ reja: new_reja }, (err, data) => {
+        if (err) {
+            console.log(err);
+            res.end("Something went wrong");
+        } else {
+            console.log("Data inserted successfully:", data.ops[0]);
+            res.end("Successfully inserted");
+        }
+    });
 });
 
 app.get("/", function (req, res) {
-    res.render("reja");
+    console.log("User entered /");
+    db.collection("plans")
+        .find()
+        .toArray((err, data) => {
+            if (err) {
+                console.error("Error fetching data from MongoDB:", err);
+                res.end("Something went wrong");
+            } else {
+                res.render("reja", { items: data });
+            }
+        });
 });
 
 // Delete all items
-// app.post("/delete-all", (req, res) => {
+// app.post("/clean-all", (req, res) => {
 //     // TODO: delete all documents from DB here
 //     res.redirect("/");
 // });
