@@ -1,49 +1,37 @@
-console.log("Web Serverni boshlash");
-
-const express = require("express");
-const res = require("express/lib/response");
-const app = express();
 const http = require("http");
-const fs = require("fs");
-
-let user;
-fs.readFile("database/user.json", "utf-8", (err, data) => {
-    if (err) {
-        console.log("ERROR: ", err);
-    } else {
-        user = JSON.parse(data);
-    }
-});
-
-
-// 1: Kirish (Introductory) code
-app.use(express.static("public"));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
-
-// 2: Session code
-
-// 3: Views code
-app.set("views", "views");
-app.set("view engine", "ejs");
-
-// 4: Routing code
-app.post("/create-item", (req, res) => {
-    console.log(req.body);
-    res.json({test: "Success"});
-});
-
-app.get('/author', (req, res) => {
-    res.render("author", {user: user});
-});
-
-app.get("/", (req, res) => {
-    res.render("harid");
-});
+const app = require("./app");
+// const mongodb = require("mongodb");
 
 const server = http.createServer(app);
 let PORT = 3000;
 server.listen(PORT, function () {
-    console.log(`The server is running on port ${PORT}`);
+    console.log(`The server is running on port ${PORT}, http://localhost:${PORT}`);
 });
+
+// let db;
+// const connectionString =
+// "mongodb+srv://abdinabiyevakrom_db_user:tUiHWwg5LONBYFNB@cluster0.nkkmalj.mongodb.net/Reja?authSource=admin&replicaSet=atlas-1x0g5k-shard-0&readPreference=primary&appname=MongoDB%20Compass&ssl=true";
+
+// mongodb.connect(
+//     connectionString,
+//     {
+//         userNewUrlParser: true,
+//         useUnifiedTopology: true,
+//     },
+//     (err, client) => {
+//         if (err) console.log("ERROR on connecting to MongoDB:");
+//         else {
+//             console.log("MongoDB connection succeeded");
+//             module.exports = client;
+
+//             const app = require("./app");
+//             const server = http.createServer(app);
+//             let PORT = 3000;
+//             server.listen(PORT, function () {
+//                 console.log(
+//                     `The server is running on port ${PORT}, http://localhost:${PORT}`
+//                 );
+//             });
+//         }
+//     }
+// )

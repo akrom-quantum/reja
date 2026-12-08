@@ -1,3 +1,29 @@
+// B TASK
+
+/** 
+TASK B
+
+Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
+
+MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
+*/
+
+function countDigits(str) {
+    let count = 0;
+    for (let i = 0; i < str.length; i++) {
+        if (!isNaN(str[i]) && str[i] !== " ") {
+            count++;
+        }
+    }
+    return count;
+}
+
+console.log(countDigits("ad2a54y79wet0sfgb9")); // 7
+console.log(countDigits("hello123world")); // 3
+console.log(countDigits("no digits here")); // 0
+console.log(countDigits("1a2b3c4d5e6f7g8h9i0")); // 10
+console.log(countDigits("")); // 0
+
 // A TASK
 
 /** 
@@ -11,21 +37,21 @@ Masalan: countLetter("e", "engineer")
 3 sonini qaytaradi
 */
 
-function countLetter(letter, word) {
-    let count = 0;
-    for (let i = 0; i < word.length; i++) {
-        if (word[i] === letter) {
-            count++;
-        }
-    }
-    return count;
-}
+// function countLetter(letter, word) {
+//     let count = 0;
+//     for (let i = 0; i < word.length; i++) {
+//         if (word[i] === letter) {
+//             count++;
+//         }
+//     }
+//     return count;
+// }
 
-console.log(countLetter("e", "engineer")); // 3
-console.log(countLetter("a", "banana")); // 3
-console.log(countLetter("z", "pizza")); // 1
-console.log(countLetter("x", "example")); // 1
-console.log(countLetter("o", "hello")); // 1
+// console.log(countLetter("e", "engineer")); // 3
+// console.log(countLetter("a", "banana")); // 3
+// console.log(countLetter("z", "pizza")); // 1
+// console.log(countLetter("x", "example")); // 1
+// console.log(countLetter("o", "hello")); // 1
 
 // console.log("Jack Ma ning maslahatlari");
 // const list = [
