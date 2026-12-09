@@ -20,17 +20,11 @@ app.set("view engine", "ejs");
 
 // 4: Routing code
 app.post("/create-item", (req, res) => {
-    // TODO: code with DB here
-    console.log(req.body);
+    console.log("User entered /create-item");
     const new_reja = req.body.reja;
     db.collection("plans").insertOne({ reja: new_reja }, (err, data) => {
-        if (err) {
-            console.log(err);
-            res.end("Something went wrong");
-        } else {
-            console.log("Data inserted successfully:", data.ops[0]);
-            res.end("Successfully inserted");
-        }
+        console.log(data.ops);
+        res.json(data.ops[0]);
     });
 });
 

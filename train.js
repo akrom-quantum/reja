@@ -1,3 +1,69 @@
+// C TASK
+
+/** 
+TASK C
+
+Shunday class tuzing tuzing nomi Shop, va 
+    uni constructoriga 3 hil mahsulot pass bolsin, 
+    hamda classning 3ta methodi bolsin, 
+        biri qoldiq, 
+        biri sotish va 
+        biri qabul. 
+    
+    Har bir method ishga tushgan vaqt ham log qilinsin.
+
+    MASALAN: 
+    const shop = new Shop(4, 5, 2); 
+        shop.qoldiq() return hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud! 
+        shop.sotish('non', 3) & 
+        shop.qabul('cola', 4) & 
+        
+        shop.qoldiq() return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
+
+*/
+
+class Shop {
+    constructor(non, lagmon, cola) {
+        this.non = non;
+        this.lagmon = lagmon;
+        this.cola = cola;
+    }
+
+    qoldiq() {
+        const now = new Date();
+        const time = now.toLocaleTimeString();
+        console.log(`Hozir ${time}da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`);
+    }
+    
+    sotish(mahsulot, miqdor) {      
+        if (mahsulot === 'non') {
+            this.non -= miqdor;
+        } else if (mahsulot === 'lagmon') {
+            this.lagmon -= miqdor;
+        } else if (mahsulot === 'cola') {
+            this.cola -= miqdor;
+        }
+        console.log(`Sotildi: ${miqdor}ta ${mahsulot}`);
+    }
+
+    qabul(mahsulot, miqdor) {
+        if (mahsulot === 'non') {
+            this.non += miqdor;
+        } else if (mahsulot === 'lagmon') {
+            this.lagmon += miqdor;
+        } else if (mahsulot === 'cola') {
+            this.cola += miqdor;
+        }
+        console.log(`Qabul qilindi: ${miqdor}ta ${mahsulot}`);
+    }
+}
+
+const shop = new Shop(7, 8, 3);
+shop.qoldiq(); // Hozir 21:50da 7ta non, 8ta lagmon va 3ta cola mavjud!
+shop.sotish('non', 3);
+shop.qabul('cola', 4);
+shop.qoldiq(); // Hozir 21:50da 4ta non, 8ta lagmon va 7ta cola mavjud!
+
 // B TASK
 
 /** 
@@ -8,21 +74,21 @@ Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda
 MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
 */
 
-function countDigits(str) {
-    let count = 0;
-    for (let i = 0; i < str.length; i++) {
-        if (!isNaN(str[i]) && str[i] !== " ") {
-            count++;
-        }
-    }
-    return count;
-}
+// function countDigits(str) {
+//     let count = 0;
+//     for (let i = 0; i < str.length; i++) {
+//         if (!isNaN(str[i]) && str[i] !== " ") {
+//             count++;
+//         }
+//     }
+//     return count;
+// }
 
-console.log(countDigits("ad2a54y79wet0sfgb9")); // 7
-console.log(countDigits("hello123world")); // 3
-console.log(countDigits("no digits here")); // 0
-console.log(countDigits("1a2b3c4d5e6f7g8h9i0")); // 10
-console.log(countDigits("")); // 0
+// console.log(countDigits("ad2a54y79wet0sfgb9")); // 7
+// console.log(countDigits("hello123world")); // 3
+// console.log(countDigits("no digits here")); // 0
+// console.log(countDigits("1a2b3c4d5e6f7g8h9i0")); // 10
+// console.log(countDigits("")); // 0
 
 // A TASK
 
