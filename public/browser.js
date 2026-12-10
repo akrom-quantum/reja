@@ -33,3 +33,59 @@ document
                 console.log("Iltimos, qaytadan urinib köring.", err);
         });
 });
+
+document.addEventListener("click", function(e) {
+    // delete operations
+    console.log(e.target);
+    if(e.target.classList.contains("delete-me")) {
+        // alert("Siz delete tugmasini bosdingiz!");
+        if(confirm("Aniq öchirmoqchimisiz?")){
+            // alert("Yes deb javob berildi.");
+
+            axios
+            .post("/delete-item", {id: e.target.getAttribute("data-id")})
+            .then((response) => {
+                console.log(response.data);
+                e.target.parentElement.parentElement.remove();
+            })
+            .catch((err) => {
+                console.log("Iltimos, qaytadan harakat qiling");
+            });
+        } else {
+            // alert("No deb javob berildi.");
+        }
+    }
+
+    // edit operations
+    if(e.target.classList.contains("edit-me")) {
+        alert("Siz edit tugmasini bosdingiz");
+
+        let userInput = prompt("O'zgartirishingizni kiriting", 
+            e.target.parentElement.parentElement.querySelector(".item-text").innerHTML);
+        if(userInput) {
+            // console.log(userInput);
+            axios.post("/edit-item", {
+                id: e.target.getAttribute("data-id"),
+                new_input: userInput,
+            }).then(response => {
+                console.log(response.data);
+                e.target.parentElement.parentElement.querySelector(".item-text").innerHTML = userInput;
+            }).catch(err => {
+
+            })
+        }
+    }
+});
+
+document.getElementById("clean-all").addEventListener("click", function () {
+    if (!confirm("Hamma rejalarni öchirmoqchimisiz?")) return;
+
+    axios.post("/delete-all", { delete_all: true })
+        .then((response) => {
+            alert(response.data.state);
+            document.location.reload();
+        })
+        .catch((err) => {
+            console.log("Iltimos, qaytadan harakat qiling", err);
+        });
+});
