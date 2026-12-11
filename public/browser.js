@@ -58,8 +58,6 @@ document.addEventListener("click", function(e) {
 
     // edit operations
     if(e.target.classList.contains("edit-me")) {
-        alert("Siz edit tugmasini bosdingiz");
-
         let userInput = prompt("O'zgartirishingizni kiriting", 
             e.target.parentElement.parentElement.querySelector(".item-text").innerHTML);
         if(userInput) {
@@ -77,15 +75,11 @@ document.addEventListener("click", function(e) {
     }
 });
 
-document.getElementById("clean-all").addEventListener("click", function () {
-    if (!confirm("Hamma rejalarni öchirmoqchimisiz?")) return;
-
-    axios.post("/delete-all", { delete_all: true })
-        .then((response) => {
-            alert(response.data.state);
-            document.location.reload();
-        })
-        .catch((err) => {
-            console.log("Iltimos, qaytadan harakat qiling", err);
-        });
-});
+document.getElementById("clean-all").addEventListener("click", function() {
+    axios.post("/delete-all", {delete_all: true})
+    .then(response => {
+        console.log(response.data);
+        alert(response.data.state);
+        document.location.reload();
+    })
+})
