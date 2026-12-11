@@ -1,3 +1,33 @@
+// D Task
+
+/**
+TASK D : 
+
+Shunday function tuzing, u 
+    2ta string parametr ega bolsin, 
+    hamda agar har ikkala string bir hil harflardan iborat bolsa 
+        true aks holda false qaytarsin
+
+MASALAN checkContent("mitgroup", "gmtiprou") return qiladi true;
+*/
+
+function checkContent (text1, text2){
+    if (text1.length !== text2.length) {
+        return false;
+    }
+
+  const sorted1 = text1.split("").sort().join("");
+  const sorted2 = text2.split("").sort().join("");
+
+  return sorted1 === sorted2;
+}
+
+console.log(checkContent("mitgroup", "gmtiprou"));
+console.log(checkContent("Akrom", "Marcus"));
+console.log(checkContent("Maktab","Kitob"));
+
+
+
 // C TASK
 
 /** 
@@ -22,47 +52,47 @@ Shunday class tuzing tuzing nomi Shop, va
 
 */
 
-class Shop {
-    constructor(non, lagmon, cola) {
-        this.non = non;
-        this.lagmon = lagmon;
-        this.cola = cola;
-    }
+// class Shop {
+//     constructor(non, lagmon, cola) {
+//         this.non = non;
+//         this.lagmon = lagmon;
+//         this.cola = cola;
+//     }
 
-    qoldiq() {
-        const now = new Date();
-        const time = now.toLocaleTimeString();
-        console.log(`Hozir ${time}da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`);
-    }
+//     qoldiq() {
+//         const now = new Date();
+//         const time = now.toLocaleTimeString();
+//         console.log(`Hozir ${time}da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`);
+//     }
     
-    sotish(mahsulot, miqdor) {      
-        if (mahsulot === 'non') {
-            this.non -= miqdor;
-        } else if (mahsulot === 'lagmon') {
-            this.lagmon -= miqdor;
-        } else if (mahsulot === 'cola') {
-            this.cola -= miqdor;
-        }
-        console.log(`Sotildi: ${miqdor}ta ${mahsulot}`);
-    }
+//     sotish(mahsulot, miqdor) {      
+//         if (mahsulot === 'non') {
+//             this.non -= miqdor;
+//         } else if (mahsulot === 'lagmon') {
+//             this.lagmon -= miqdor;
+//         } else if (mahsulot === 'cola') {
+//             this.cola -= miqdor;
+//         }
+//         console.log(`Sotildi: ${miqdor}ta ${mahsulot}`);
+//     }
 
-    qabul(mahsulot, miqdor) {
-        if (mahsulot === 'non') {
-            this.non += miqdor;
-        } else if (mahsulot === 'lagmon') {
-            this.lagmon += miqdor;
-        } else if (mahsulot === 'cola') {
-            this.cola += miqdor;
-        }
-        console.log(`Qabul qilindi: ${miqdor}ta ${mahsulot}`);
-    }
-}
+//     qabul(mahsulot, miqdor) {
+//         if (mahsulot === 'non') {
+//             this.non += miqdor;
+//         } else if (mahsulot === 'lagmon') {
+//             this.lagmon += miqdor;
+//         } else if (mahsulot === 'cola') {
+//             this.cola += miqdor;
+//         }
+//         console.log(`Qabul qilindi: ${miqdor}ta ${mahsulot}`);
+//     }
+// }
 
-const shop = new Shop(7, 8, 3);
-shop.qoldiq(); // Hozir 21:50da 7ta non, 8ta lagmon va 3ta cola mavjud!
-shop.sotish('non', 3);
-shop.qabul('cola', 4);
-shop.qoldiq(); // Hozir 21:50da 4ta non, 8ta lagmon va 7ta cola mavjud!
+// const shop = new Shop(7, 8, 3);
+// shop.qoldiq(); // Hozir 21:50da 7ta non, 8ta lagmon va 3ta cola mavjud!
+// shop.sotish('non', 3);
+// shop.qabul('cola', 4);
+// shop.qoldiq(); // Hozir 21:50da 4ta non, 8ta lagmon va 7ta cola mavjud!
 
 // B TASK
 
