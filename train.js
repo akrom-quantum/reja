@@ -1,3 +1,41 @@
+// TASK F:
+
+/**
+ * Yagona string argumentga ega findDoublers(string text) nomli function tuzing
+    Agar stringda bittadan ortiq bir xil harflar ishtirok etgan bo'lsa
+    true yokida false natija qaytarsin.
+
+    MASALAN:
+        findDoublers("hello"); natija true qaytadi. 
+        Sababi ikki marotaba takrorlangan 'll' harfi mavjud!
+ * 
+ */
+
+function findDoublers(text){
+    if(text.length <= 1)
+        return false;
+
+    text = text.split("").sort().join("");
+
+    for(let i = 0; i < text.length; i++) {
+        if(text[i] === text[i+1])
+            return true;
+    }
+
+    return false;
+}
+
+findDoublers("hello");
+findDoublers("a");
+
+console.log(findDoublers("hello"));
+console.log(findDoublers("maktab"));
+console.log(findDoublers("a"));
+console.log(findDoublers("devex"));
+console.log(findDoublers("MIT"));
+console.log(findDoublers("UZBEKISTAN"));
+
+
 // D Task
 
 /**
@@ -11,20 +49,20 @@ Shunday function tuzing, u
 MASALAN checkContent("mitgroup", "gmtiprou") return qiladi true;
 */
 
-function checkContent (text1, text2){
-    if (text1.length !== text2.length) {
-        return false;
-    }
+// function checkContent (text1, text2){
+//     if (text1.length !== text2.length) {
+//         return false;
+//     }
 
-  const sorted1 = text1.split("").sort().join("");
-  const sorted2 = text2.split("").sort().join("");
+//   const sorted1 = text1.split("").sort().join("");
+//   const sorted2 = text2.split("").sort().join("");
 
-  return sorted1 === sorted2;
-}
+//   return sorted1 === sorted2;
+// }
 
-console.log(checkContent("mitgroup", "gmtiprou"));
-console.log(checkContent("Akrom", "Marcus"));
-console.log(checkContent("Maktab","Kitob"));
+// console.log(checkContent("mitgroup", "gmtiprou"));
+// console.log(checkContent("Akrom", "Marcus"));
+// console.log(checkContent("Maktab","Kitob"));
 
 
 
