@@ -1,3 +1,32 @@
+// TASK K: 
+
+/**
+ * Shunday function yozing, u string qabul qilsin va string ichidagi unli harflar sonini qaytarsin.
+    MASALAN: countVowels("string") return 1;
+ * 
+ */
+
+function countVowels(text){
+    let count = 0;
+
+    text = text.split("").sort().join("");
+
+    for(let i = 0; i < text.length; i++) {
+        if(text[i] === 'a' || text[i] === 'o' || text[i] === 'u' || text[i] === 'i' || text[i] === 'y' ||
+            text[i] === 'A' || text[i] === 'O' || text[i] === 'U' || text[i] === 'I' || text[i] === 'Y'
+        ) 
+            count++;
+    }
+
+    return count;
+}
+
+console.log(countVowels("string"));
+console.log(countVowels("MIT"));
+console.log(countVowels("MARCUS"));
+console.log(countVowels("UZBEKISTAN"));
+
+
 // TASK F:
 
 /**
@@ -11,29 +40,29 @@
  * 
  */
 
-function findDoublers(text){
-    if(text.length <= 1)
-        return false;
+// function findDoublers(text){
+//     if(text.length <= 1)
+//         return false;
 
-    text = text.split("").sort().join("");
+    // text = text.split("").sort().join("");
 
-    for(let i = 0; i < text.length; i++) {
-        if(text[i] === text[i+1])
-            return true;
-    }
+    // for(let i = 0; i < text.length; i++) {
+    //     if(text[i] === text[i+1])
+    //         return true;
+    // }
 
-    return false;
-}
+//     return false;
+// }
 
-findDoublers("hello");
-findDoublers("a");
+// findDoublers("hello");
+// findDoublers("a");
 
-console.log(findDoublers("hello"));
-console.log(findDoublers("maktab"));
-console.log(findDoublers("a"));
-console.log(findDoublers("devex"));
-console.log(findDoublers("MIT"));
-console.log(findDoublers("UZBEKISTAN"));
+// console.log(findDoublers("hello"));
+// console.log(findDoublers("maktab"));
+// console.log(findDoublers("a"));
+// console.log(findDoublers("devex"));
+// console.log(findDoublers("MIT"));
+// console.log(findDoublers("UZBEKISTAN"));
 
 
 // D Task
